@@ -15,6 +15,12 @@ const headers = {
 export default defineConfig({
   base: "./",
   plugins: [{
+    name: 'site-metadata-url',
+    transformIndexHtml: {
+      order: 'pre',
+      handler: html => html.replaceAll('%SITE_BASE_URL%', (process.env.SITE_BASE_URL || 'https://inshura.ru').replace(/\/+$/, '')),
+    },
+  }, {
     name: 'static-security-policy',
     apply: 'build',
     transformIndexHtml() {
