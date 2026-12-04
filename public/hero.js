@@ -7,16 +7,11 @@
   const scenes = [...hero.querySelectorAll('.hero__scene')];
   const fills = [...hero.querySelectorAll('.hero__indicator-fill')];
   const hint = document.getElementById('scroll-hint');
-  const firstFrame = frame.getAttribute('src');
-  const url = n => firstFrame.replace('0001', String(n).padStart(4, '0'));
+  const video = hero.querySelector('.hero__video');
   let stop;
 
   function start(restored) {
     const animations = [];
-    let active = true;
-    let displayed;
-    let wanted;
-    let loading = false;
     let previous = -1;
 
     // Pause each effect on a common one-second timeline driven by scroll.
@@ -54,22 +49,19 @@
     const cta = hero.querySelector('.hero__cta');
     transition(cta, .92, .98, { opacity: 0 }, { opacity: 1 });
 
-    async function loadFrame() {
-      if (loading || displayed === wanted) return;
-      loading = true;
-      const n = wanted;
-      const image = new Image();
-      image.src = url(n);
-      try {
-        await image.decode();
-        if (active && (n - displayed) * (wanted - n) >= 0) {
-          frame.src = image.src;
-          displayed = n;
-        }
-      } catch { /* Keep the last decoded frame on a failed request. */ }
-      loading = false;
-      if (active && wanted !== n) loadFrame();
+    // Keep at most one seek in flight. On completion, jump to the latest scroll position.
+    let targetFrame = 0;
+    function seek() {
+      if (video.readyState < 2 || video.seeking) return;
+      const time = targetFrame / 30;
+      video.hidden = false;
+      if (Math.abs(video.currentTime - time) > 1 / 60) video.currentTime = time;
     }
+    video.addEventListener('loadeddata', seek);
+    video.addEventListener('seeked', seek);
+    const width = matchMedia('(max-width: 700px)').matches ? 640 : 960;
+    video.preload = 'auto';
+    video.src = new URL('scroll-' + width + '.mp4', frame.src).href;
 
     function progress() {
       const rect = track.getBoundingClientRect();
@@ -79,11 +71,8 @@
     function render(p) {
       if (p === previous) return;
       previous = p;
-      wanted = 1 + Math.round(180 * p);
-      if (displayed === undefined) {
-        frame.src = url(wanted);
-        displayed = wanted;
-      } else loadFrame();
+      targetFrame = Math.round(180 * p);
+      seek();
       for (const effect of animations) effect.currentTime = p * 980;
       const t = p * .98;
       const current = t < .18 ? 0 : t < .50 ? 1 : t < .82 ? 2 : 3;
@@ -108,7 +97,11 @@
     addEventListener('resize', sync);
     addEventListener('pagehide', save);
     return () => {
-      active = false;
+      video.removeEventListener('loadeddata', seek);
+      video.removeEventListener('seeked', seek);
+      video.hidden = true;
+      video.removeAttribute('src');
+      video.load();
       cancelAnimationFrame(tick);
       removeEventListener('scroll', sync);
       removeEventListener('resize', sync);
@@ -117,7 +110,6 @@
       scenes.forEach(scene => { scene.inert = false; });
       cta.inert = false;
       hint.hidden = false;
-      frame.src = firstFrame;
     };
   }
   function update(restored) {

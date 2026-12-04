@@ -2,7 +2,7 @@ import { defineConfig } from 'vite';
 
 const policy = [
   "default-src 'none'", "script-src 'self'", "style-src 'self'",
-  "img-src 'self'", "connect-src 'self'", "base-uri 'none'", "form-action 'none'",
+  "img-src 'self'", "media-src 'self'", "connect-src 'self'", "base-uri 'none'", "form-action 'none'",
 ].join('; ');
 const headers = {
   'Content-Security-Policy': policy + "; frame-ancestors 'none'",
