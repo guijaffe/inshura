@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://inshura.ru/sitemap.xml

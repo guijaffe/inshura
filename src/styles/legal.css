@@ -1,0 +1,117 @@
+/* ===== LEGAL SECTION ===== */
+
+.legal {
+  background: var(--c-bg);
+  position: relative;
+}
+
+/* --- Timeline --- */
+.legal__timeline {
+  position: relative;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* --- Step --- */
+.legal__step {
+  display: flex;
+  gap: 2rem;
+  padding-bottom: 3rem;
+  position: relative;
+}
+
+/* Each connector belongs to the step above it, so it always ends at the
+   next marker regardless of text wrapping or viewport width. */
+.legal__step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  left: 20px;
+  top: 18px;
+  bottom: 0;
+  width: 2px;
+  background: var(--c-border);
+}
+
+.legal__step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  left: 20px;
+  top: 18px;
+  bottom: 0;
+  width: 2px;
+  background: var(--c-accent);
+  transform: scaleY(var(--connector-progress, 0));
+  transform-origin: top;
+  transition: transform 0.08s linear;
+}
+
+.legal__step:last-child {
+  padding-bottom: 0;
+}
+
+.legal__step-marker {
+  position: relative;
+  flex-shrink: 0;
+  width: 42px;
+  display: flex;
+  justify-content: center;
+  padding-top: 4px;
+}
+
+.legal__step-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--c-surface);
+  border: 2px solid var(--c-text-muted);
+  transition: all var(--t-medium);
+  position: relative;
+  z-index: 2;
+}
+
+.legal__step--active .legal__step-dot {
+  background: var(--c-accent);
+  border-color: var(--c-accent);
+  box-shadow: 0 0 20px var(--c-accent-glow);
+}
+
+.legal__step-body {
+  flex: 1;
+  padding-top: 0;
+}
+
+.legal__step-number {
+  display: inline-block;
+  font-family: var(--f-heading);
+  font-weight: 900;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--c-accent);
+  margin-bottom: 0.5rem;
+}
+
+.legal__step-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--c-text);
+  margin-bottom: 0.5rem;
+}
+
+.legal__step-text {
+  font-size: 0.95rem;
+  color: var(--c-text-secondary);
+  line-height: 1.65;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .legal__timeline {
+    padding-left: 0;
+  }
+
+  .legal__step {
+    gap: 1.25rem;
+  }
+}

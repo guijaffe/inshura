@@ -1,0 +1,13 @@
+/* ===== SanyaHelp — Main Stylesheet ===== */
+/* Import order matters: base → components → sections */
+
+@import './base.css';
+@import './navbar.css';
+@import './hero.css';
+@import './expertise.css';
+@import './legal.css';
+@import './repair.css';
+@import './faq.css';
+@import './partners.css';
+@import './cta-banner.css';
+@import './footer.css';
