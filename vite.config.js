@@ -13,6 +13,7 @@ const headers = {
 };
 
 export default defineConfig({
+  base: "./",
   plugins: [{
     name: 'static-security-policy',
     apply: 'build',

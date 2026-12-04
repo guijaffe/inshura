@@ -64,6 +64,8 @@
 }
 
 .cta-banner__actions {
+  flex-wrap: wrap;
+  gap: 12px;
   display: flex;
   justify-content: center;
 }
