@@ -124,11 +124,14 @@
   .navbar__container { gap: .5rem; flex-wrap: wrap; }
   .navbar__cta { order: 1; margin-left: auto; padding: .5rem; min-height: 44px; }
   .navbar__menu-toggle { order: 2; width: 44px; height: 44px; padding: 8px; justify-content: center; }
-  .navbar__menu { order: 3; width: 100%; flex-wrap: wrap; }
+  .navbar__menu { order: 3; width: 100%; flex-wrap: nowrap; }
   .navbar__menu-toggle { display: flex; }
   .navbar__menu { display: none; }
   .navbar__menu--open { display: flex; flex-direction: column; align-items: stretch; max-height: 65dvh; overflow-y: auto; }
   .navbar__link { padding: .7rem 1rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    .navbar__menu--open { animation: section-appear .22s var(--ease-out); --reveal-from: translateY(-8px); }
+  }
 }
 @media (max-width: 420px) {
   .navbar__logo { font-size: 1.05rem; }

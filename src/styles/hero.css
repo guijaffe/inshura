@@ -167,41 +167,66 @@
   100% { transform: scaleY(0); transform-origin: bottom; }
 }
 
-/* --- Responsive --- */
-@media (max-width: 768px) {
-  .hero__content {
-    padding: 0 1.5rem;
-    justify-content: flex-end;
-    padding-bottom: 8rem;
-  }
-
-  .hero__indicators {
-    right: 1rem;
-  }
-
-  .hero__indicator {
-    height: 24px;
-  }
-}
 
 .hero__cta { align-self: flex-start; }
 .hero__indicator { cursor: default; }
-/* Reserve the full scroll distance from the first paint. */
-@media (min-width: 961px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  .hero-scroll { height: 400dvh; }
-  .hero { position: sticky; top: 0; }
-  .hero__scene:not(:first-child) { opacity: 0; }
-}
-@media (width < 961px), (height < 640px), (prefers-reduced-motion: reduce), (scripting: none) {
-  .hero { height: auto; }
-  .hero .hero__backdrop { height: max(34rem, 90svh); }
-  .hero .hero__scene,
-  .hero .hero__content { position: relative; }
-  .hero .hero__content { padding: 3rem var(--container-px); justify-content: center; }
-  .hero .hero__scene:first-child .hero__content { min-height: max(34rem, 90svh); padding-top: 8rem; }
-  .hero .hero__scene:not(:first-child) { border-top: 1px solid var(--c-border-light); }
-  .hero .hero__scene:not(:first-child) .hero__title { font-size: clamp(1.75rem, 4vw, 2.5rem); }
-  .hero .hero__indicators,
-  .hero .hero__scroll { display: none; }
-}
 .hero__scroll[hidden] { display: none; }
+
+/* Short windows, reduced motion and script-free navigation use normal document flow. */
+.hero { height: auto; }
+.hero__backdrop { height: max(30rem, 80svh); }
+.hero__scene, .hero__content { position: relative; }
+.hero__content { padding: 2rem var(--container-px); }
+.hero__scene:first-child .hero__content { min-height: max(30rem, 80svh); padding-top: 6rem; }
+.hero__scene + .hero__scene { border-top: 1px solid var(--c-border-light); }
+.hero__indicators, .hero__scroll { display: none; }
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  @media (min-height: 32rem), (min-width: 40rem) and (min-height: 20rem) {
+    .hero-scroll { height: 400svh; }
+    .hero { position: sticky; top: 0; height: 100svh; }
+    .hero__backdrop { height: auto; }
+    .hero__scene, .hero__content { position: absolute; }
+    .hero__scene + .hero__scene { opacity: 0; border: 0; }
+    .hero__scene:first-child .hero__content { min-height: 0; padding-top: 2rem; }
+    .hero__indicators, .hero__scroll { display: flex; }
+  }
+
+  @media (min-height: 32rem) and (orientation: portrait) {
+    .hero-scroll { height: 320svh; }
+    .hero {
+      --picture-height: min(74vw, 44svh);
+      --picture-top: 4.5rem;
+    }
+    .hero__backdrop { inset: var(--picture-top) 0 auto; height: var(--picture-height); }
+    .hero__shade { background: linear-gradient(0deg, #10191d, transparent 26%, transparent 92%, #10191d); }
+    .hero__content, .hero__scene:first-child .hero__content {
+      top: calc(var(--picture-top) + var(--picture-height));
+      padding: clamp(.85rem, 3svh, 2rem) var(--container-px) 3rem;
+      justify-content: flex-start;
+    }
+    .hero__title { font-size: clamp(1.7rem, min(7.5vw, 5svh), 3.2rem); margin-bottom: .65rem; }
+    .hero__label { margin-bottom: .55rem; }
+    .hero__description { line-height: 1.45; }
+    .hero__description br { display: none; }
+    .hero__cta { padding: .65rem 1.2rem; margin-top: .8rem; }
+    .hero__indicators { flex-direction: row; left: var(--container-px); right: auto; top: auto; bottom: 1rem; }
+    .hero__indicator { width: .3rem; height: 1rem; }
+    .hero__scroll { left: auto; right: var(--container-px); bottom: 1rem; transform: none; flex-direction: row; }
+    .hero__scroll-line { height: 16px; }
+  }
+
+  @media (min-width: 40rem) and (min-height: 20rem) and (max-height: 40rem) and (orientation: landscape) {
+    .hero-scroll { height: 360svh; }
+    .hero__backdrop { inset: 3.75rem 0 0 44%; }
+    .hero__shade { background: linear-gradient(90deg, #10191d, transparent 28%); }
+    .hero__content, .hero__scene:first-child .hero__content { margin: 0; width: 52%; padding: 4rem 1rem 1.8rem var(--container-px); }
+    .hero__title { font-size: clamp(1.6rem, 3.7vw, 2.8rem); margin-bottom: .5rem; }
+    .hero__label { margin-bottom: .4rem; }
+    .hero__description { font-size: 1rem; line-height: 1.35; }
+    .hero__description br { display: none; }
+    .hero__cta { margin-top: .6rem; padding: .5rem 1rem; }
+    .hero__scroll { bottom: .7rem; }
+    .hero__scroll-line { height: 14px; }
+  }
+}

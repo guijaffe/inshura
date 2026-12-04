@@ -1,6 +1,6 @@
 // Runs before the first paint so a reload can start on the restored scene.
 (() => {
-  const cinematic = matchMedia('(min-width: 961px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)');
+  const cinematic = matchMedia('(min-height: 32rem) and (prefers-reduced-motion: no-preference), (min-width: 40rem) and (min-height: 20rem) and (prefers-reduced-motion: no-preference)');
   const hero = document.getElementById('hero');
   const track = hero.parentElement;
   const frame = document.getElementById('hero-frame');
@@ -92,7 +92,14 @@
       fills.forEach((fill, i) => { fill.style.height = Math.min(1, Math.max(0, 4 * p - i)) * 100 + '%'; });
       hint.hidden = p > .02;
     }
-    const sync = () => render(progress());
+    let tick = 0;
+    const sync = () => {
+      if (tick) return;
+      tick = requestAnimationFrame(() => {
+        tick = 0;
+        render(progress());
+      });
+    };
     const save = () => {
       try { history.replaceState({ ...history.state, heroProgress: progress() }, ''); } catch {}
     };
@@ -102,6 +109,7 @@
     addEventListener('pagehide', save);
     return () => {
       active = false;
+      cancelAnimationFrame(tick);
       removeEventListener('scroll', sync);
       removeEventListener('resize', sync);
       removeEventListener('pagehide', save);
