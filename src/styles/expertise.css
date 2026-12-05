@@ -1,4 +1,8 @@
-.expertise { background: var(--paper); color: var(--ink); }
+.expertise {
+  color: var(--ink);
+  background: linear-gradient(to bottom, rgb(29 24 28 / 16%), transparent)
+    top / 100% clamp(14px, 2vw, 28px) no-repeat var(--paper);
+}
 .expertise__layout {
   display: grid;
   grid-template-columns: minmax(0, .9fr) minmax(0, 1.15fr);
