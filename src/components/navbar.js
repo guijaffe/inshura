@@ -3,6 +3,11 @@ export function initNavbar() {
   const burger = document.getElementById('navbar-burger');
   const menu = document.getElementById('navbar-menu');
 
+  const heroObserver = new IntersectionObserver(([entry]) => {
+    navbar.classList.toggle('navbar--over-hero', entry.isIntersecting);
+  }, { rootMargin: '-64px 0px 0px' });
+  heroObserver.observe(document.getElementById('hero'));
+
   function setOpen(open) {
     burger.setAttribute('aria-expanded', String(open));
     burger.classList.toggle('navbar__menu-toggle--open', open);
@@ -30,7 +35,7 @@ export function initNavbar() {
     target.tabIndex = -1;
     target.focus({ preventScroll: true });
   });
-  matchMedia('(max-width: 960px)').addEventListener('change', () => setOpen(false));
+  matchMedia('(max-width: 68rem)').addEventListener('change', () => setOpen(false));
 
   // Apply smooth scrolling only to user-activated anchors so direct links
   // and browser scroll restoration can settle immediately.

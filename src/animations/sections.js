@@ -1,5 +1,5 @@
 const revealGroups = [
-  '.section__header > *', '.expertise__card',
+  '.section__header > *', '.expertise__service',
   '.legal__step-body', '.repair__content', '.repair__visual', '.repair__item',
   '.faq__item', '.cta-banner__inner',
 ];

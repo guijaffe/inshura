@@ -1,9 +1,14 @@
-/* ===== SanyaHelp — Design System & Base ===== */
+/* InShura Expert */
 
 /* --- CSS Custom Properties --- */
 :root {
+  --paper: #f4f1eb;
+  --ink: #292529;
+  --muted-ink: #575154;
+  --rule: #c9c2bb;
+  --plum: #302a30;
   /* Colors */
-  --c-bg:            #10191d;
+  --c-bg:            #201e20;
   --c-bg-section:    #142126;
   --c-bg-alt:        #19282e;
   --c-surface:       #203239;
@@ -17,8 +22,8 @@
   --c-accent-glow:   rgba(242, 160, 68, 0.25);
 
   --c-text:          #f1f4f2;
-  --c-text-secondary:#b0bec1;
-  --c-text-muted:    #a2b3b8;
+  --c-text-secondary:#d6d0cc;
+  --c-text-muted:    #c0b9b5;
   --c-success:       #70c8bd;
 
   /* Typography */
@@ -118,73 +123,37 @@ h1, h2, h3, h4, h5, h6 {
   position: relative;
 }
 
-.section__header {
-  text-align: center;
-  margin-bottom: clamp(3rem, 6vw, 5rem);
-  max-width: 700px;
-  margin-left: auto;
-  margin-right: auto;
+.section__columns {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: clamp(2rem, 6vw, 6rem);
 }
-
-.section__label {
-  display: inline-block;
-  font-family: var(--f-heading);
-  font-weight: 700;
-  font-size: 0.8rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--c-accent);
-  margin-bottom: 1rem;
+.section__title, .expertise__title, .cta-banner__title {
+  font: 650 clamp(2.15rem, 4vw, 4rem)/1.07 var(--f-heading);
+  letter-spacing: -.035em;
+  text-wrap: balance;
 }
-
-.section__title {
-  font-size: clamp(2rem, 5vw, 3.2rem);
-  color: var(--c-text);
-  margin-bottom: 1.25rem;
-  letter-spacing: -0.02em;
-}
-
 .section__description {
-  font-size: clamp(1rem, 2vw, 1.15rem);
-  color: var(--c-text-secondary);
-  line-height: 1.7;
+  margin-top: 1.15rem;
+  max-width: 46ch;
+  line-height: 1.65;
 }
-
-.section__accent, .cta-banner__accent {
-  color: var(--c-accent);
-}
-
-/* --- Buttons --- */
 .button {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.9rem 2rem;
-  border-radius: var(--r-md);
-  font-family: var(--f-heading);
-  font-weight: 700;
-  font-size: 0.95rem;
-  letter-spacing: 0.02em;
-  transition: all var(--t-fast);
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(135deg, var(--c-accent), var(--c-accent-dark));
-  color: #102321;
-  box-shadow: 0 4px 20px var(--c-accent-glow);
+  justify-content: center;
+  gap: .65rem;
+  min-height: 44px;
+  padding: .8rem 1.4rem;
+  border-radius: 4px;
+  background: #efad62;
+  color: #221c19;
+  font-weight: 650;
 }
-
-.button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 32px rgba(242, 160, 68, 0.4);
-}
-
-.button:active {
-  transform: translateY(0);
-}
-
-.button--large {
-  padding: 1.1rem 2.5rem;
-  font-size: 1.05rem;
+.button:hover { background: #ffc98a; }
+@media (max-width: 46rem) {
+  .section__columns { grid-template-columns: 1fr; gap: 1.75rem; }
 }
 
 /* --- Selection --- */
@@ -217,10 +186,6 @@ h1, h2, h3, h4, h5, h6 {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0s !important; transition-duration: 0s !important; }
 }
-@media (max-width: 420px) {
-  .cta-banner__inner { padding-inline: 1rem; }
-  .button--large { padding-inline: 1rem; }
-}
 
 @media (prefers-reduced-motion: no-preference) {
   html.anchor-navigation { scroll-behavior: smooth; }
@@ -230,8 +195,8 @@ h1, h2, h3, h4, h5, h6 {
   .legal__step-body, .repair__content, .repair__item { --reveal-from: translateX(-24px); }
   .repair__visual { --reveal-from: translateX(24px); }
   .scroll-reveal:focus-within { animation: none; }
-  .hero__cta svg, .repair__contact svg { transition: transform var(--t-fast); }
-  :is(.hero__cta, .repair__contact):is(:hover, :focus-visible) svg { transform: translateX(4px); }
+  .repair__contact svg { transition: transform var(--t-fast); }
+  .repair__contact:is(:hover, :focus-visible) svg { transform: translateX(4px); }
   .faq__item[open] .faq__answer-inner { animation: section-appear .25s ease-out; --reveal-from: translateY(-6px); }
 }
 @keyframes section-appear {
@@ -241,5 +206,4 @@ h1, h2, h3, h4, h5, h6 {
 
 @media (max-width: 60rem) {
   :root { --section-py: clamp(3rem, 7vw, 5rem); }
-  .section__header { margin-bottom: clamp(1.75rem, 4vw, 3rem); }
 }

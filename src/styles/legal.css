@@ -1,7 +1,8 @@
 /* ===== LEGAL SECTION ===== */
 
 .legal {
-  background: var(--c-bg);
+  background: #e8e3db;
+  color: var(--ink);
   position: relative;
 }
 
@@ -9,39 +10,37 @@
 .legal__timeline {
   position: relative;
   max-width: 700px;
-  margin: 0 auto;
+  width: 100%;
 }
 
 /* --- Step --- */
 .legal__step {
   display: flex;
-  gap: 2rem;
+  gap: 1rem;
   padding-bottom: 3rem;
   position: relative;
 }
 
 /* Each connector belongs to the step above it, so it always ends at the
    next marker regardless of text wrapping or viewport width. */
-.legal__step:not(:last-child)::after {
-  content: '';
-  position: absolute;
-  z-index: 0;
-  left: 20px;
-  top: 18px;
-  bottom: 0;
-  width: 2px;
-  background: var(--c-border);
-}
-
+.legal__step:not(:last-child)::after,
 .legal__step:not(:last-child)::before {
   content: '';
   position: absolute;
-  z-index: 1;
   left: 20px;
-  top: 18px;
-  bottom: 0;
+  top: 11px; /* Marker padding (4px) plus half the dot (7px). */
   width: 2px;
-  background: var(--c-accent);
+  height: 100%;
+}
+
+.legal__step:not(:last-child)::after {
+  z-index: 0;
+  background: var(--rule);
+}
+
+.legal__step:not(:last-child)::before {
+  z-index: 1;
+  background: #89552b;
   transform: scaleY(var(--connector-progress, 0));
   transform-origin: top;
   transition: transform 0.08s linear;
@@ -64,17 +63,17 @@
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: var(--c-surface);
-  border: 2px solid var(--c-text-muted);
+  background: #e8e3db;
+  border: 2px solid #80766e;
   transition: all var(--t-medium);
   position: relative;
   z-index: 2;
 }
 
 .legal__step--active .legal__step-dot {
-  background: var(--c-accent);
-  border-color: var(--c-accent);
-  box-shadow: 0 0 20px var(--c-accent-glow);
+  background: #89552b;
+  border-color: #89552b;
+
 }
 
 .legal__step-body {
@@ -85,23 +84,23 @@
 .legal__step-number {
   display: inline-block;
   font-family: var(--f-heading);
-  font-weight: 900;
+  font-weight: 580;
   font-size: 0.75rem;
   letter-spacing: 0.1em;
-  color: var(--c-accent);
+  color: #89552b;
   margin-bottom: 0.5rem;
 }
 
 .legal__step-title {
   font-size: 1.2rem;
   font-weight: 700;
-  color: var(--c-text);
+  color: var(--ink);
   margin-bottom: 0.5rem;
 }
 
 .legal__step-text {
   font-size: 0.95rem;
-  color: var(--c-text-secondary);
+  color: var(--muted-ink);
   line-height: 1.65;
 }
 

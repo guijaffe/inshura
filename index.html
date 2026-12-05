@@ -34,12 +34,13 @@
   <nav class="navbar" id="navbar" aria-label="Основная навигация">
     <div class="navbar__container">
       <a href="#" class="navbar__logo">
-        <span class="navbar__logo-text">INSHURA</span><span class="navbar__logo-accent">EXPERT</span>
+        <svg class="navbar__wordmark" xmlns="http://www.w3.org/2000/svg" width="448" height="144" viewBox="0 0 448 144" role="img" aria-label="InShura Expert"><g transform="translate(22 18) scale(1.05)"><path fill="#F2A044" d="M25 8H94L77 25H31L23 33L60 43L46 57L3 45V30Z"/><path fill="#F3F4EE" d="M51 46L94 58V73L72 95H3L20 78H66L74 70L37 60Z"/></g><g fill="#F3F4EE" transform="translate(152 40) scale(1.12)"><path transform="translate(0 0)" fill-rule="evenodd" d="M3 0H11V36H3Z"/><path transform="translate(18 0)" fill-rule="evenodd" d="M0 36V0H8L23 22V0H31V36H23L8 14V36Z"/><path transform="translate(53 0)" fill-rule="evenodd" d="M28 0H7L0 7V17L6 22H20V29H0V36H22L28 30V19L22 15H8V7H28Z"/><path transform="translate(85 0)" fill-rule="evenodd" d="M0 0H8V14H23V0H31V36H23V22H8V36H0Z"/><path transform="translate(120 0)" fill-rule="evenodd" d="M0 0H8V26L11 29H20L23 26V0H31V29L24 36H7L0 29Z"/><path transform="translate(155 0)" fill-rule="evenodd" d="M0 0H23L30 7V17L24 23L32 36H22L14 23H8V36H0ZM8 7V16H20L22 14V9L20 7Z"/><path transform="translate(191 0)" fill-rule="evenodd" d="M0 36L12 0H23L36 36H27L25 29H11L9 36ZM13 22H23L18 7Z"/></g><g fill="#F2A044" transform="translate(155 95) scale(.43)"><path transform="translate(0 0)" fill-rule="evenodd" d="M0 0H27V7H8V14H24V21H8V29H27V36H0Z"/><path transform="translate(39 0)" fill-rule="evenodd" d="M0 0H10L17 11L24 0H34L22 18L34 36H24L17 25L10 36H0L12 18Z"/><path transform="translate(85 0)" fill-rule="evenodd" d="M0 0H23L30 7V19L23 26H8V36H0ZM8 7V19H20L22 17V9L20 7Z"/><path transform="translate(127 0)" fill-rule="evenodd" d="M0 0H27V7H8V14H24V21H8V29H27V36H0Z"/><path transform="translate(166 0)" fill-rule="evenodd" d="M0 0H23L30 7V17L24 23L32 36H22L14 23H8V36H0ZM8 7V16H20L22 14V9L20 7Z"/><path transform="translate(210 0)" fill-rule="evenodd" d="M0 0H32V8H20V36H12V8H0Z"/></g></svg>
       </a>
       <a href="tel:+79818855026" class="navbar__cta">
         <svg aria-hidden="true" class="navbar__cta-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
         <span>Позвонить</span>
       </a>
+      <a class="navbar__request" href="https://t.me/inshura_robot">Оставить заявку</a>
       <button class="navbar__menu-toggle" id="navbar-burger" aria-expanded="false" aria-controls="navbar-menu" aria-label="Меню разделов">
         <span></span><span></span><span></span>
       </button>
@@ -58,124 +59,51 @@
     <meta itemprop="areaServed" content="Санкт-Петербург" />
     <meta itemprop="areaServed" content="Ленинградская область" />
     <span hidden itemprop="provider" itemscope itemtype="https://schema.org/Organization"><meta itemprop="name" content="InShura Expert" /><link itemprop="url" href="https://inshura.ru/" /></span>
-  <!-- ======== HERO — CINEMATIC SCROLL NARRATIVE ======== -->
-  <div class="hero-scroll">
-  <section class="hero" id="hero">
-    <div class="hero__backdrop" aria-hidden="true">
-      <img class="hero__frame" id="hero-frame" src="/images/hero/frame_0001.jpg" width="960" height="500" alt="" fetchpriority="high" />
-      <video class="hero__frame hero__video" muted playsinline preload="none" hidden></video>
-      <div class="hero__shade"></div>
-    </div>
-    <div class="hero__scenes">
-
-      <!-- Scene 1: Accident -->
-      <div class="hero__scene">
-        <div class="hero__content">
-          <span class="hero__label">InShura Expert</span>
-          <h1 class="hero__title">Попали в аварию?<br><span class="hero__title-accent">Не знаете, что делать?</span></h1>
-          <p class="hero__description">Помогаем водителям после ДТП <br>в Санкт-Петербурге и Ленинградской области.</p>
-        </div>
+  <section class="hero" id="hero" aria-labelledby="hero-title">
+    <div class="hero__screen">
+      <div class="hero__backdrop" aria-hidden="true">
+        <img class="hero__frame" id="hero-frame" src="/images/hero/frame_0001.jpg" width="960" height="500" alt="" fetchpriority="high" />
+        <video class="hero__video" muted playsinline preload="none" hidden></video>
       </div>
-
-      <!-- Scene 2: Expert arrives -->
-      <div class="hero__scene">
-        <div class="hero__content">
-          <span class="hero__label">Шаг 1</span>
-          <h2 class="hero__title">Наш эксперт<br><span class="hero__title-accent">уже в пути</span></h2>
-          <p class="hero__description">Независимая экспертиза прямо на месте ДТП. <br>Фиксируем повреждения для расчёта ущерба.</p>
-        </div>
+      <div class="hero__caption">
+        <p class="hero__region">Санкт-Петербург и Ленинградская область</p>
+        <h1 class="hero__title" id="hero-title">Попали в ДТП?
+Не знаете, что делать?</h1>
+        <nav class="hero__stages" aria-label="Этапы помощи после ДТП" hidden>
+          <button type="button" class="hero__stage" aria-current="step" data-start="0" data-cue="0">ДТП</button>
+          <button type="button" class="hero__stage" data-start="0.75" data-cue="1.2" data-title="Оценим повреждения и стоимость ремонта">Оценка ущерба</button>
+          <button type="button" class="hero__stage" data-start="2.4" data-cue="3.8" data-title="Подготовим документы для страховой">Страховая</button>
+          <button type="button" class="hero__stage" data-start="5.1" data-cue="5.8" data-title="Поможем согласовать ремонт с сервисом">Ремонт</button>
+        </nav>
       </div>
-
-      <!-- Scene 3: Lawyer takes over -->
-      <div class="hero__scene">
-        <div class="hero__content">
-          <span class="hero__label">Шаг 2</span>
-          <h2 class="hero__title">Юрист ведёт<br><span class="hero__title-accent">ваше дело</span></h2>
-          <p class="hero__description">Помогаем подготовить документы и обратиться в страховую компанию.</p>
-        </div>
-      </div>
-
-      <!-- Scene 4: Car repaired -->
-      <div class="hero__scene">
-        <div class="hero__content">
-          <span class="hero__label">Результат</span>
-          <h2 class="hero__title">Ваша машина —<br><span class="hero__title-accent">как новая</span></h2>
-          <p class="hero__description">Помогаем согласовать работы с автосервисом.</p>
-          <a href="tel:+79818855026" class="hero__cta" id="hero-cta">
-            <span>Получить помощь</span>
-            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Scene progress indicators -->
-    <div class="hero__indicators" aria-hidden="true" id="hero-indicators">
-      <div class="hero__indicator">
-        <div class="hero__indicator-fill"></div>
-      </div>
-      <div class="hero__indicator">
-        <div class="hero__indicator-fill"></div>
-      </div>
-      <div class="hero__indicator">
-        <div class="hero__indicator-fill"></div>
-      </div>
-      <div class="hero__indicator">
-        <div class="hero__indicator-fill"></div>
-      </div>
-    </div>
-
-    <!-- Scroll hint -->
-    <div class="hero__scroll" aria-hidden="true" id="scroll-hint">
-      <span class="hero__scroll-text">Листайте</span>
-      <div class="hero__scroll-line"></div>
     </div>
   </section>
 
-  </div>
-
-  <!-- ======== EXPERTISE ======== -->
-  <section class="expertise section" id="expertise">
-    <div class="container">
-      <header class="section__header">
-        <span class="section__label">Экспертиза</span>
-        <h2 class="section__title">Независимая экспертиза<br><span class="section__accent">после ДТП</span></h2>
-        <p class="section__description">Осматриваем автомобиль, фиксируем повреждения и готовим заключение о стоимости восстановительного ремонта.</p>
-      </header>
-
-      <div class="expertise__grid">
-        <article class="expertise__card">
-          <div class="expertise__card-icon">
-            <svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40" fill="none"><path d="M20 4l4.9 9.9L35 15.8l-7.5 7.3 1.8 10.4L20 28.9l-9.3 4.6 1.8-10.4L5 15.8l10.1-1.9L20 4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-          </div>
-          <h3 class="expertise__card-title">Расчёт ущерба</h3>
-          <p class="expertise__card-text">Поясняем, какие повреждения учтены в расчёте и из чего складывается стоимость ремонта.</p>
-        </article>
-        <article class="expertise__card">
-          <div class="expertise__card-icon">
-            <svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="16" r="7" stroke="currentColor" stroke-width="2"/><path d="M8 34c0-6.627 5.373-12 12-12s12 5.373 12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M27 13l2-2m0 0l2-2m-2 2l2 2m-2-2l-2-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          </div>
-          <h3 class="expertise__card-title">Осмотр автомобиля</h3>
-          <p class="expertise__card-text">Эксперт описывает повреждения и прилагает фотографии к материалам осмотра.</p>
-        </article>
-        <article class="expertise__card">
-          <div class="expertise__card-icon">
-            <svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40" fill="none"><rect x="8" y="6" width="24" height="28" rx="3" stroke="currentColor" stroke-width="2"/><path d="M14 14h12M14 20h12M14 26h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          </div>
-          <h3 class="expertise__card-title">Независимая оценка</h3>
-          <p class="expertise__card-text">Наша экспертиза не&nbsp;зависит от&nbsp;страховых компаний. Мы&nbsp;работаем только в&nbsp;ваших интересах.</p>
-        </article>
-      </div>
-
+  <section class="expertise section" id="expertise" aria-labelledby="expertise-title">
+    <div class="expertise__layout container">
+      <h2 class="expertise__title" id="expertise-title">Независимая экспертиза</h2>
+      <dl class="expertise__services">
+        <div class="expertise__service">
+          <dt class="expertise__name">Осмотр автомобиля</dt>
+          <dd class="expertise__description">Эксперт фиксирует повреждения и фотографирует каждую деталь.</dd>
+        </div>
+        <div class="expertise__service">
+          <dt class="expertise__name">Расчёт ущерба</dt>
+          <dd class="expertise__description">Объясняем, какие работы нужны и из чего складывается стоимость ремонта.</dd>
+        </div>
+        <div class="expertise__service">
+          <dt class="expertise__name">Заключение эксперта</dt>
+          <dd class="expertise__description">Готовим документ с результатами осмотра и расчётом для обращения в страховую.</dd>
+        </div>
+      </dl>
     </div>
   </section>
 
   <!-- ======== LEGAL ======== -->
   <section class="legal section" id="legal">
-    <div class="container">
+    <div class="container section__columns">
       <header class="section__header">
-        <span class="section__label">Юридическое сопровождение</span>
-        <h2 class="section__title">Юридическая помощь<br><span class="section__accent">после ДТП</span></h2>
+        <h2 class="section__title">Юридическая помощь после ДТП</h2>
         <p class="section__description">Разберём документы и объясним, когда можно обратиться с претензией и какие шаги потребуют вашего участия.</p>
       </header>
 
@@ -233,8 +161,7 @@
     <div class="container">
       <div class="repair__wrapper">
         <div class="repair__content">
-          <span class="section__label">Ремонт</span>
-          <h2 class="section__title">Отремонтируем<br><span class="section__accent">как новую</span></h2>
+          <h2 class="section__title">Ремонт автомобиля</h2>
           <p class="section__description">Поможем обсудить с автосервисом смету, выбор деталей, сроки и условия гарантии до передачи автомобиля.</p>
           <ul class="repair__list">
             <li class="repair__item">
@@ -275,7 +202,6 @@
         </div>
         <div class="repair__visual">
           <img class="repair__image" loading="lazy" decoding="async" alt="" src="/src/assets/repair.webp" width="800" height="450" />
-          <div class="repair__glow"></div>
         </div>
       </div>
     </div>
@@ -283,10 +209,9 @@
 
   <!-- ======== FAQ ======== -->
   <section class="faq section" id="faq">
-    <div class="container">
+    <div class="container section__columns">
       <header class="section__header">
-        <span class="section__label">Вопросы и ответы</span>
-        <h2 class="section__title">Частые <span class="section__accent">вопросы</span></h2>
+        <h2 class="section__title">Частые вопросы</h2>
       </header>
 
       <div class="faq__list" id="faq-list">
@@ -369,8 +294,7 @@
   <section class="partners section" id="partners">
     <div class="container">
       <header class="section__header">
-        <span class="section__label">Партнёры</span>
-        <h2 class="section__title">Наши <span class="section__accent">партнёры</span></h2>
+        <h2 class="section__title">Наши партнёры</h2>
       </header>
       <div class="partners__track">
         <div class="partners__slide-row" id="partners-row">
@@ -391,13 +315,13 @@
   <section class="cta-banner section" id="cta-banner">
     <div class="container">
       <div class="cta-banner__inner">
-        <div class="cta-banner__background"></div>
-        <div class="cta-banner__content">
-          <h2 class="cta-banner__title">Попали в ДТП?<br><span class="cta-banner__accent">Свяжитесь с нами.</span></h2>
+        <div class="cta-banner__intro">
+          <h2 class="cta-banner__title">Обсудим ваш случай</h2>
           <p class="cta-banner__text">Позвоните нам или оставьте заявку через Telegram-бота. Специалист ответит в рабочее время.</p>
-          <div class="cta-banner__actions">
+        </div>
+        <div class="cta-banner__actions">
             <a href="https://t.me/inshura_robot" class="button button--large">Оставить заявку в Telegram</a>
-            <a href="tel:+79818855026" class="button button--large" id="cta-phone">
+            <a href="tel:+79818855026" class="cta-banner__phone" id="cta-phone">
               <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
               <span>+7 (981) 885-50-26</span>
             </a>

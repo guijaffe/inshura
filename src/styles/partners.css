@@ -1,62 +1,15 @@
-/* ===== PARTNERS SECTION ===== */
-
-.partners {
-  background: var(--c-bg-section);
-  position: relative;
-  overflow: hidden;
-}
-
-.partners__slide-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1rem;
-}
-
+.partners { background: #e8e3db; color: var(--ink); overflow: hidden; }
+.partners__track { margin-top: 2rem; padding-block: 1rem; border-block: 1px solid var(--rule); }
+.partners__slide-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem; }
 .partners__item {
-  flex-shrink: 0;
-  width: min(100%, clamp(8rem, 19vw, 11rem));
-  height: 90px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--c-surface);
-  border: 1px solid var(--c-border);
-  border-radius: var(--r-md);
-  transition: all var(--t-fast);
+  display: grid;
+  place-items: center;
+  min-height: 52px;
+  padding-inline: 1rem;
+  flex: none;
 }
-
-.partners__item:hover {
-  border-color: var(--c-border-light);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-card);
-}
-
-.partners__name {
-  font-family: var(--f-heading);
-  font-weight: 700;
-  font-size: 0.85rem;
-  letter-spacing: 0.03em;
-  color: var(--c-text-muted);
-  text-transform: uppercase;
-  transition: color var(--t-fast);
-}
-
-.partners__item:hover .partners__name {
-  color: var(--c-text-secondary);
-}
-
-/* --- Responsive --- */
-@media (max-width: 768px) {
-  .partners__item {
-    height: 72px;
-  }
-
-  .partners__name {
-    font-size: 0.75rem;
-  }
-}
-
+.partners__name { color: #4a4445; font: 650 clamp(1rem, 2vw, 1.45rem)/1.2 var(--f-heading); }
+a.partners__item:hover { text-decoration: underline; }
 .partners__toggle { display: none; }
 .partners__slide-row[aria-hidden] { display: none; }
 @media (prefers-reduced-motion: no-preference) {
@@ -75,8 +28,7 @@
   }
   .partners__track--animated:not(.partners__track--paused):not(:has(:focus-visible)) .partners__item { width: clamp(10rem, 17vw, 13rem); }
   .partners__track--animated:not(.partners__track--paused):not(:has(:focus-visible)):hover .partners__slide-row { animation-play-state: paused; }
-  .partners__toggle:not([hidden]) { display: block; margin: 1rem auto 0; padding: .6rem 1rem; color: var(--c-text-secondary); text-decoration: underline; }
-  .cta-banner__background::after { animation: cta-glow-shift 4s ease-in-out alternate; }
+  .partners__toggle:not([hidden]) { display: block; margin: 1rem auto 0; padding: .6rem 1rem; color: var(--muted-ink); text-decoration: underline; }
 }
 @keyframes partners-scroll {
   to { transform: translateX(-100%); }

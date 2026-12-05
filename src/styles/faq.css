@@ -1,56 +1,17 @@
-/* ===== FAQ SECTION ===== */
-
-.faq {
-  background: var(--c-bg);
-  position: relative;
-}
-
-.faq__list {
-  max-width: 750px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.faq__item {
-  background: var(--c-surface);
-  border: 1px solid var(--c-border);
-  border-radius: var(--r-md);
-  overflow: hidden;
-  transition: border-color var(--t-fast);
-}
-
-.faq__item:hover {
-  border-color: var(--c-border-light);
-}
-
-.faq__item[open] {
-  border-color: rgba(242, 160, 68, 0.2);
-}
-
+.faq { background: var(--paper); color: var(--ink); }
+.faq__list { border-top: 1px solid #8b807a; }
+.faq__item { border-bottom: 1px solid var(--rule); }
 .faq__trigger {
-  width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  padding: 1.25rem 1.5rem;
-  text-align: left;
-  transition: color var(--t-fast);
+  gap: 1.25rem;
+  padding: 1.25rem 0;
+  cursor: pointer;
+  list-style: none;
 }
-
-.faq__trigger:hover {
-  color: var(--c-accent);
-}
-
-.faq__question {
-  font-family: var(--f-heading);
-  font-weight: 700;
-  font-size: 1rem;
-  line-height: 1.4;
-}
-
+.faq__question { font: 600 clamp(1rem, 1.6vw, 1.25rem)/1.4 var(--f-heading); }
+.faq__trigger:hover, .faq__item[open] .faq__question { color: #784b27; }
 .faq__icon {
   position: relative;
   width: 20px;
@@ -88,35 +49,5 @@
   opacity: 0;
 }
 
-.faq__answer {
-  overflow: hidden;
-}
-
-.faq__answer-inner {
-  padding: 0 1.5rem 1.25rem;
-}
-
-.faq__answer-inner p {
-  font-size: 0.95rem;
-  color: var(--c-text-secondary);
-  line-height: 1.7;
-}
-
-/* --- Responsive --- */
-@media (max-width: 768px) {
-  .faq__trigger {
-    padding: 1rem 1.25rem;
-  }
-
-  .faq__answer-inner {
-    padding: 0 1.25rem 1rem;
-  }
-
-  .faq__question {
-    font-size: 0.95rem;
-  }
-}
-
-.faq__trigger { cursor: pointer; list-style: none; }
+.faq__answer-inner { max-width: 64ch; padding: 0 2rem 1.25rem 0; color: var(--muted-ink); line-height: 1.65; }
 .faq__trigger::-webkit-details-marker { display: none; }
-.faq__trigger:focus-visible { outline-offset: -4px; }
