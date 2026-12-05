@@ -3,6 +3,8 @@
   const hero = document.getElementById('hero');
   const screen = hero.querySelector('.hero__screen');
   const video = hero.querySelector('.hero__video');
+  const canvas = hero.querySelector('.hero__frames');
+  const compact = matchMedia('(max-width: 700px), (pointer: coarse)');
   const poster = hero.querySelector('.hero__frame');
   const title = hero.querySelector('.hero__title');
   const firstTitle = title.textContent;
@@ -27,6 +29,29 @@
     title.textContent = stages[index].title;
   }
 
+  // The mobile sheet holds every third source frame, eight tiles per row.
+  let sheet;
+  let context;
+  let drawnFrame = -1;
+  function drawFrame() {
+    if (!sheet?.complete || !sheet.naturalWidth || !context) return;
+    const index = Math.round(targetFrame / 3);
+    if (index === drawnFrame) return;
+    const { width, height } = canvas;
+    context.drawImage(sheet, (index % 8) * width, Math.floor(index / 8) * height,
+      width, height, 0, 0, width, height);
+    drawnFrame = index;
+    canvas.hidden = false;
+  }
+
+  function loadSheet() {
+    if (sheet) return;
+    context = canvas.getContext('2d', { alpha: false });
+    sheet = new Image();
+    sheet.onload = drawFrame;
+    sheet.src = new URL('scroll-mobile.jpg', poster.src).href;
+  }
+
   function seek() {
     if (video.readyState < 2 || video.seeking) return;
     video.hidden = false;
@@ -37,8 +62,11 @@
   function render(progress) {
     targetFrame = Math.round(progress * duration * 30);
     const time = targetFrame / 30;
-    select(stages.findLastIndex(stage => stage.start <= time));
-    seek();
+    let index = stages.length - 1;
+    while (index > 0 && stages[index].start > time) index--;
+    select(index);
+    if (sheet) drawFrame();
+    else seek();
   }
 
   function progress() {
@@ -68,11 +96,15 @@
   function configure(restored) {
     hero.classList.toggle('hero--cinematic', motion.matches);
     if (motion.matches) {
-      const width = matchMedia('(max-width: 700px)').matches ? 640 : 960;
-      video.preload = 'auto';
-      video.src = new URL('scroll-' + width + '.mp4', poster.src).href;
-      video.addEventListener('loadeddata', seek);
-      video.addEventListener('seeked', seek);
+      if (compact.matches) {
+        loadSheet();
+      } else {
+        video.preload = 'auto';
+        video.addEventListener('loadeddata', seek);
+        video.addEventListener('seeked', seek);
+        video.addEventListener('error', loadSheet);
+        video.src = new URL('scroll-960.mp4', poster.src).href;
+      }
       addEventListener('scroll', schedule, { passive: true });
       addEventListener('resize', schedule);
       render(restored ?? progress());
@@ -83,6 +115,11 @@
       tick = 0;
       video.removeEventListener('loadeddata', seek);
       video.removeEventListener('seeked', seek);
+      video.removeEventListener('error', loadSheet);
+      if (sheet) sheet.onload = null;
+      sheet = undefined;
+      drawnFrame = -1;
+      canvas.hidden = true;
       video.hidden = true;
       if (video.hasAttribute('src')) {
         video.removeAttribute('src');

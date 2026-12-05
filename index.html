@@ -23,7 +23,7 @@
 
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <link rel="stylesheet" href="/src/styles/index.css" />
-  <script defer blocking="render" src="/hero.js"></script>
+  <script defer blocking="render" src="/hero.js?v=mobile-frames"></script>
   <script type="module" src="/src/main.js"></script>
 </head>
 <body>
@@ -63,6 +63,7 @@
     <div class="hero__screen">
       <div class="hero__backdrop" aria-hidden="true">
         <img class="hero__frame" id="hero-frame" src="/images/hero/frame_0001.jpg" width="960" height="500" alt="" fetchpriority="high" />
+        <canvas class="hero__frames" width="480" height="250" hidden></canvas>
         <video class="hero__video" muted playsinline preload="none" hidden></video>
       </div>
       <div class="hero__caption">

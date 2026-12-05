@@ -8,14 +8,14 @@
   display: flex;
   align-items: flex-end;
 }
-.hero__backdrop, .hero__backdrop::after, .hero__frame, .hero__video {
+.hero__backdrop, .hero__backdrop::after, .hero__frame, .hero__frames, .hero__video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
 }
 .hero__backdrop { z-index: -1; overflow: hidden; }
-.hero__frame, .hero__video { object-fit: cover; object-position: 55% 40%; }
+.hero__frame, .hero__frames, .hero__video { object-fit: cover; object-position: 55% 40%; }
 .hero__backdrop::after {
   content: '';
   background: linear-gradient(90deg, #0c171be6, #0c171b94 42%, #0c171b38),
@@ -39,7 +39,7 @@
   gap: clamp(.5rem, 1.3vw, 1.25rem);
   margin-top: clamp(1.25rem, 3.8svh, 2.4rem);
 }
-.hero__stages[hidden], .hero__video[hidden] { display: none; }
+.hero__stages[hidden], .hero__video[hidden], .hero__frames[hidden] { display: none; }
 .hero__stage {
   display: flex;
   align-items: flex-start;
@@ -55,7 +55,7 @@
   .hero__stage:hover { color: white; border-color: white; }
 }
 @media (max-width: 43.75rem) and (orientation: portrait) {
-  .hero__frame, .hero__video {
+  .hero__frame, .hero__frames, .hero__video {
     height: 82%;
     object-position: 58% 40%;
     mask-image: linear-gradient(#000 84%, transparent);
