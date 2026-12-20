@@ -14,20 +14,14 @@
 }
 
 .footer__logo {
-  font-family: var(--f-heading);
-  font-weight: 700;
-  font-size: 1.3rem;
-  letter-spacing: 0.04em;
   display: inline-block;
   margin-bottom: 1rem;
 }
 
-.footer__logo-text {
-  color: var(--c-text);
-}
-
-.footer__logo-accent {
-  color: var(--c-accent);
+.footer__wordmark {
+  display: block;
+  width: min(212px, 100%);
+  height: auto;
 }
 
 .footer__tagline {

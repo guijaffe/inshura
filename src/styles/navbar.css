@@ -20,7 +20,7 @@
 }
 
 .navbar__logo { flex-shrink: 0; }
-.navbar__wordmark { display: block; width: clamp(90px, 10vw, 128px); height: auto; }
+.navbar__wordmark { display: block; width: clamp(120px, 12vw, 174px); height: auto; }
 .navbar__request {
   order: 2;
   flex: none;
@@ -148,7 +148,6 @@
 
 @media (max-width: 23rem) {
   .navbar__container { padding-inline: .75rem; gap: .25rem; }
-  .navbar__wordmark { width: 76px; }
 }
 
 @media (max-width: 35rem) {
@@ -157,4 +156,8 @@
   .navbar__cta span { position: absolute; clip-path: inset(50%); }
   .navbar__menu { grid-column: 1 / -1; }
   .navbar__menu-toggle { order: 3; }
+}
+
+@media (max-width: 29rem) {
+  .navbar__wordmark { width: 44px; height: 44px; }
 }
