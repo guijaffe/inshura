@@ -24,11 +24,15 @@ export default defineConfig({
     name: 'static-security-policy',
     apply: 'build',
     transformIndexHtml() {
-      return [{
+      const tags = [{
         tag: 'meta',
         attrs: { 'http-equiv': 'Content-Security-Policy', content: policy },
         injectTo: 'head-prepend',
       }];
+      if (process.env.SITE_PREVIEW === '1') {
+        tags.push({ tag: 'meta', attrs: { name: 'robots', content: 'noindex' }, injectTo: 'head' });
+      }
+      return tags;
     },
     generateBundle() {
       // Static hosts supporting _headers apply these rules to all routes.
