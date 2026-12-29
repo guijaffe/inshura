@@ -79,8 +79,27 @@
 .footer__identity .footer__heading { margin-bottom: .45rem; }
 .footer__identifiers { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin-top: .35rem; }
 .footer__identifiers div { display: flex; gap: .35em; }
-.footer__identifiers, .footer__copyright { color: var(--c-text-muted); font-size: .85rem; }
-.footer__copyright { grid-column: 1 / -1; }
+.footer__identifiers, .footer__credits { color: var(--c-text-muted); font-size: .85rem; }
+.footer__credits {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .35rem 1rem;
+}
+.footer__creator {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  min-height: 2rem;
+  color: #aaa3a6;
+  font-size: .8125rem;
+  transition: color var(--t-fast);
+}
+.footer__creator svg { margin-left: .25rem; }
+.footer__creator span { font-weight: 600; }
+.footer__creator:is(:hover, :focus-visible) { color: var(--c-text); }
 .footer__disclosure {
   background: transparent;
   border-block: 1px solid #5b5359;

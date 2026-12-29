@@ -46,20 +46,3 @@ export function initSectionAnimations() {
   window.addEventListener('resize', scheduleTimeline);
   motion.addEventListener('change', scheduleTimeline);
 }
-
-export function initPartners() {
-  const track = document.querySelector('.partners__track');
-  const row = track.querySelector('.partners__slide-row');
-  const toggle = document.querySelector('.partners__toggle');
-  const copy = row.cloneNode(true);
-  copy.removeAttribute('id');
-  copy.setAttribute('aria-hidden', 'true');
-  copy.querySelectorAll('a').forEach(link => { link.tabIndex = -1; });
-  track.append(copy);
-  track.classList.add('partners__track--animated');
-  toggle.hidden = false;
-  toggle.addEventListener('click', () => {
-    const paused = track.classList.toggle('partners__track--paused');
-    toggle.textContent = paused ? 'Продолжить движение' : 'Остановить движение';
-  });
-}
