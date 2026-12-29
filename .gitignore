@@ -33,3 +33,6 @@ __pycache__/
 # Local design and retouching sources
 /brand/
 /editing/
+
+# Local upload archive
+/inshura-upload.zip

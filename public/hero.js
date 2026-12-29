@@ -29,27 +29,68 @@
     title.textContent = stages[index].title;
   }
 
-  // The mobile sheet holds every third source frame, eight tiles per row.
-  let sheet;
+  // Each sheet packs up to 31 consecutive frames in six columns.
+  const framesPerSheet = 31;
+  const lastSheet = 5;
+  const sheets = new Map();
+  let fallbackSheet;
   let context;
   let drawnFrame = -1;
+  let direction = 1;
+
+  function requestSheet(index) {
+    if (sheets.has(index)) return sheets.get(index);
+    const image = new Image();
+    image.decoding = 'async';
+    const entry = { image, ready: false };
+    sheets.set(index, entry);
+    image.src = new URL('scroll-mobile-' + index + '.webp', poster.src).href;
+    image.decode().then(() => {
+      if (sheets.get(index) !== entry) return;
+      entry.ready = true;
+      drawFrame();
+    }).catch(() => {
+      if (sheets.get(index) !== entry) return;
+      entry.failed = true;
+      drawFrame();
+    });
+    return entry;
+  }
+
   function drawFrame() {
-    if (!sheet?.complete || !sheet.naturalWidth || !context) return;
-    const index = Math.round(targetFrame / 3);
-    if (index === drawnFrame) return;
+    if (!context || targetFrame === drawnFrame) return;
+    const index = Math.floor(targetFrame / framesPerSheet);
+    for (const cached of sheets.keys()) {
+      if (Math.abs(cached - index) > 1) sheets.delete(cached);
+    }
+    const sheet = requestSheet(index);
+    let tile = targetFrame % framesPerSheet;
+    let columns = 6;
+    let image = sheet.image;
+    if (sheet.failed) {
+      // The previous compact JPEG is also usable when WebP is unavailable.
+      if (!fallbackSheet) {
+        fallbackSheet = new Image();
+        fallbackSheet.onload = drawFrame;
+        fallbackSheet.src = new URL('scroll-mobile.jpg', poster.src).href;
+      }
+      if (!fallbackSheet.complete || !fallbackSheet.naturalWidth) return;
+      image = fallbackSheet;
+      tile = Math.round(targetFrame / 3);
+      columns = 8;
+    } else if (!sheet.ready) return;
     const { width, height } = canvas;
-    context.drawImage(sheet, (index % 8) * width, Math.floor(index / 8) * height,
+    context.drawImage(image, (tile % columns) * width, Math.floor(tile / columns) * height,
       width, height, 0, 0, width, height);
-    drawnFrame = index;
+    drawnFrame = targetFrame;
     canvas.hidden = false;
+    const next = index + direction;
+    if (next >= 0 && next <= lastSheet) requestSheet(next);
   }
 
   function loadSheet() {
-    if (sheet) return;
     context = canvas.getContext('2d', { alpha: false });
-    sheet = new Image();
-    sheet.onload = drawFrame;
-    sheet.src = new URL('scroll-mobile.jpg', poster.src).href;
+    drawFrame();
   }
 
   function seek() {
@@ -60,12 +101,14 @@
   }
 
   function render(progress) {
-    targetFrame = Math.round(progress * duration * 30);
+    const frame = Math.round(progress * duration * 30);
+    if (frame !== targetFrame) direction = Math.sign(frame - targetFrame);
+    targetFrame = frame;
     const time = targetFrame / 30;
     let index = stages.length - 1;
     while (index > 0 && stages[index].start > time) index--;
     select(index);
-    if (sheet) drawFrame();
+    if (context) drawFrame();
     else seek();
   }
 
@@ -116,8 +159,11 @@
       video.removeEventListener('loadeddata', seek);
       video.removeEventListener('seeked', seek);
       video.removeEventListener('error', loadSheet);
-      if (sheet) sheet.onload = null;
-      sheet = undefined;
+      sheets.clear();
+      if (fallbackSheet) fallbackSheet.onload = null;
+      fallbackSheet = undefined;
+      context = undefined;
+      direction = 1;
       drawnFrame = -1;
       canvas.hidden = true;
       video.hidden = true;

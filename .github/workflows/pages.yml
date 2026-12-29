@@ -26,6 +26,15 @@ jobs:
       - run: npm run build
         env:
           SITE_BASE_URL: ${{ steps.pages.outputs.base_url }}
+      - name: Package static files for Sprinthost
+        run: |
+          npm run build -- --outDir production
+          (cd production && zip -q -r ../site.zip .)
+          digest=$(sha256sum site.zip | cut -d' ' -f1)
+          mv site.zip "dist/$digest.zip"
+          echo "$digest" > dist/release.txt
+        env:
+          SITE_BASE_URL: https://inshura.ru
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
